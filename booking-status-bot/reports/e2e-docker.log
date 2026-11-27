@@ -1,0 +1,61 @@
+ Container booking-status-bot-tg-emulator-1 Started 
+ Container booking-status-bot-mock-api-1 Started 
+mock-api-1  | INFO:     Started server process [1]
+mock-api-1  | INFO:     Application startup complete.
+mock-api-1  | INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+tg-emulator-1  | INFO:     Started server process [1]
+tg-emulator-1  | INFO:     Application startup complete.
+tg-emulator-1  | INFO:     Uvicorn running on http://0.0.0.0:8081 (Press CTRL+C to quit)
+ Container booking-status-bot-tg-emulator-1 Healthy 
+ Container booking-status-bot-mock-api-1 Healthy 
+ Container booking-status-bot-bot-1 Started 
+ Container booking-status-bot-e2e-1 Started 
+bot-1          | 2026-11-27 17:11:26 INFO  bot · Booking Status Bot @booking_status_demo_bot ready · booking API http://mock-api:8080 (key set) · timeout 2.5s · retries 1 · cache 30s · AI fallback off
+bot-1          | 2026-11-27 17:11:26 INFO  aiogram.dispatcher · Start polling
+bot-1          | 2026-11-27 17:11:26 INFO  aiogram.dispatcher · Run polling for bot @booking_status_demo_bot id=123456 - 'Booking Status'
+bot-1          | 2026-11-27 17:11:27 INFO  bot.chat · lookup BK-48*** -> found in 131 ms
+bot-1          | 2026-11-27 17:11:27 INFO  bot.chat · lookup BK-51*** -> found in 107 ms
+bot-1          | 2026-11-27 17:11:27 INFO  bot.chat · lookup BK-99*** -> not_found in 106 ms
+bot-1          | 2026-11-27 17:11:27 INFO  bot.chat · lookup BK-23*** -> found in 95 ms
+bot-1          | 2026-11-27 17:11:27 INFO  bot.chat · lookup BK-23*** -> found (cached) in 0 ms
+bot-1          | 2026-11-27 17:11:27 INFO  bot.chat · lookup BK-30*** -> multiple in 112 ms
+bot-1          | 2026-11-27 17:11:27 INFO  bot.chat · lookup BK-30*** -> multiple (cached) in 0 ms
+bot-1          | 2026-11-27 17:11:30 WARNING bot.lookup · lookup BK-40*** - booking API unavailable: no answer within 2.5s
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-40*** -> unavailable in 2510 ms
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-67*** -> found in 105 ms
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · refresh BK-67*** -> found (cached)
+bot-1          | 2026-11-27 17:11:30 WARNING bot.lookup · lookup BK-50*** - booking API unavailable: HTTP 503
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-50*** -> unavailable in 188 ms
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · intent support (rules)
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · intent out_of_scope (rules)
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · intent greeting (rules)
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-48*** -> found (cached) in 0 ms
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-11*** -> found in 81 ms
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-11*** -> found in 78 ms
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-11*** -> found in 73 ms
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-11*** -> found in 73 ms
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-11*** -> found in 73 ms
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-11*** -> found in 73 ms
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-11*** -> found in 73 ms
+bot-1          | 2026-11-27 17:11:30 INFO  bot.chat · lookup BK-11*** -> found in 73 ms
+e2e-1          | E2E · real bot process  <->  Telegram Bot API emulator  <->  mock booking API
+e2e-1          |   PASS  Greeting + reference in a sentence    132 ms
+e2e-1          |   PASS  Plain reference (pending)             113 ms
+e2e-1          |   PASS  Invalid, retry, unknown reference     110 ms
+e2e-1          |   PASS  Same reference twice                  100 ms
+e2e-1          |   PASS  Two bookings, customer picks one      115 ms
+e2e-1          |   PASS  Two bookings, then API hangs         2516 ms
+e2e-1          |   PASS  Rescheduled + Refresh button          110 ms
+e2e-1          |   PASS  Booking API down (HTTP 503)           191 ms
+e2e-1          |   PASS  Asks for a real person                  3 ms
+e2e-1          |   PASS  Sales question (out of scope)           2 ms
+e2e-1          |   PASS  French-speaking customer                1 ms
+e2e-1          |   PASS  8 customers, same ref, same moment  1 API call
+e2e-1          | 12/12 scenarios passed · 19 replies
+e2e-1          | slowest reply 2516 ms (limit 3000 ms)
+e2e-1          | API lookups: 6 · median 112 ms · slowest 132 ms
+bot-1          | 2026-11-27 17:11:30 WARNING aiogram.dispatcher · Received SIGTERM signal
+bot-1          | 2026-11-27 17:11:30 INFO  aiogram.dispatcher · Polling stopped for bot @booking_status_demo_bot id=123456 - 'Booking Status'
+bot-1          | 2026-11-27 17:11:30 INFO  aiogram.dispatcher · Polling stopped
+tg-emulator-1  | INFO:     Shutting down
+mock-api-1     | INFO:     Shutting down

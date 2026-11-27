@@ -1,0 +1,31 @@
+# How the bot understands messages that are not a booking reference.
+# A message that contains a reference ("is BK-48213 still on Friday?") is always looked up first.
+#
+# Add an intent: copy a block, rename it, list a few keywords or short phrases, and point `reply`
+# at a key in messages.yaml. `buttons: [support]` adds the Contact-support button.
+# Keywords are case- and accent-insensitive; single words also match small typos ("suport").
+# Then: docker compose restart bot
+
+fuzzy_match: 0.84   # typo tolerance for single words (1.0 = exact words only)
+
+intents:
+  greeting:
+    keywords: [hi, hello, hey, good morning, good afternoon, good evening, bonjour, salut, allo]
+    reply: start
+  help:
+    keywords: [help, how does this work, how do i, where is my reference, find my reference, what is a reference,
+               aide, comment ca marche]
+    reply: help
+  support:
+    keywords: [support, human, agent, operator, real person, talk to someone, call me, phone, complaint, problem,
+               refund, cancel my booking, change my booking, soutien, parler a quelqu'un, annuler]
+    reply: support
+    buttons: [support]
+  thanks:
+    keywords: [thanks, thank you, thx, perfect, great, merci, parfait]
+    reply: thanks
+  out_of_scope:   # the bot is for booking status only - no sales or recommendations
+    keywords: [price, prices, buy, new booking, make a booking, book a, recommend, recommendation, discount, promo,
+               offer, deal, prix, acheter, recommander]
+    reply: out_of_scope
+    buttons: [support]

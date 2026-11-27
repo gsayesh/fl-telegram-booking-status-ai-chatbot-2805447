@@ -1,0 +1,30 @@
+# Offline end-to-end run - no Telegram token, no internet:
+#   docker compose -f docker-compose.yml -f e2e/compose.e2e.yml up --build --abort-on-container-exit --exit-code-from e2e
+# The real bot container long-polls a Bot API emulator and queries the mock booking API over the Docker network.
+services:
+  mock-api:
+    profiles: !reset []
+  tg-emulator:
+    build: .
+    command: ["uvicorn", "e2e.tg_emulator:app", "--host", "0.0.0.0", "--port", "8081", "--no-access-log"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8081/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  bot:
+    environment:
+      BOT_TOKEN: "123456:E2E-OFFLINE-NOT-A-REAL-TOKEN"
+      TELEGRAM_API_BASE_URL: http://tg-emulator:8081
+      BOOKING_API_BASE_URL: http://mock-api:8080
+    depends_on:
+      tg-emulator: {condition: service_healthy}
+      mock-api: {condition: service_healthy}
+  e2e:
+    build: .
+    user: "0:0"        # test runner only: may write results into the bind-mounted e2e/out on any host
+    command: ["python", "-m", "e2e.run_e2e", "--emulator", "http://tg-emulator:8081", "--mock-api", "http://mock-api:8080", "--out", "/app/e2e/out"]
+    volumes:
+      - ./e2e/out:/app/e2e/out
+    depends_on:
+      bot: {condition: service_started}

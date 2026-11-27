@@ -1,0 +1,699 @@
+{
+  "generated_at": "2026-11-27T12:11:30-05:00",
+  "passed": 12,
+  "total": 12,
+  "stats": {
+    "replies": 19,
+    "p50_ms": 4,
+    "p95_ms": 2516,
+    "api_lookups": 6,
+    "api_p50_ms": 112,
+    "api_max_ms": 132,
+    "max_ms": 2516,
+    "sla_ms": 3000,
+    "all_under_sla": true
+  },
+  "burst": {
+    "customers": 8,
+    "answered": 8,
+    "booking_api_calls": 1,
+    "passed": true
+  },
+  "scenarios": [
+    {
+      "id": "valid",
+      "title": "Greeting + reference in a sentence",
+      "language": "en",
+      "first_name": "Maya",
+      "passed": true,
+      "steps": [
+        {
+          "customer": {
+            "kind": "say",
+            "text": "/start"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "👋 Hi Maya! Let's check your booking.\n\nSend me your <b>booking reference</b> — it's in your confirmation email and looks like <code>BK-12345</code>.",
+            "buttons": [],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 1,
+          "booking_api_called": false,
+          "expect": "Hi Maya!",
+          "passed": true,
+          "time": "12:11 PM"
+        },
+        {
+          "customer": {
+            "kind": "say",
+            "text": "Hi! Is my booking bk-48213 still on for Friday?"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "✅ <b>Confirmed</b>\n<code>BK-48213</code> · Reservation for 4\n\n📅 Fri, Dec 4, 2026\n🕖 7:00 PM\n📍 Harbourfront · Room 2, 2nd floor\n\n🔔 <b>Recent changes</b>\n• Nov 26 — Time changed from 6:30 PM to 7:00 PM\n• Nov 20 — Booking confirmed\n\n<i>Updated 12:11 PM</i>",
+            "buttons": [
+              [
+                {
+                  "text": "🔄 Refresh",
+                  "callback_data": "bk:refresh:BK-48213:0"
+                },
+                {
+                  "text": "🔎 Check another",
+                  "callback_data": "bk:another::0"
+                }
+              ],
+              [
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 132,
+          "booking_api_called": true,
+          "expect": "Confirmed",
+          "passed": true,
+          "time": "12:11 PM"
+        }
+      ]
+    },
+    {
+      "id": "plain",
+      "title": "Plain reference (pending)",
+      "language": "en",
+      "first_name": "Maya",
+      "passed": true,
+      "steps": [
+        {
+          "customer": {
+            "kind": "say",
+            "text": "BK-51870"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "⏳ <b>Pending confirmation</b>\n<code>BK-51870</code> · Reservation for 2\n\n📅 Sat, Dec 12, 2026\n🕕 6:00 PM\n📍 Old Town · Garden Room\n\n🔔 <b>Recent changes</b>\n• Nov 27 — Request received, awaiting confirmation\n\n<i>Updated 12:11 PM</i>",
+            "buttons": [
+              [
+                {
+                  "text": "🔄 Refresh",
+                  "callback_data": "bk:refresh:BK-51870:0"
+                },
+                {
+                  "text": "🔎 Check another",
+                  "callback_data": "bk:another::0"
+                }
+              ],
+              [
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 113,
+          "booking_api_called": true,
+          "expect": "Pending confirmation",
+          "passed": true,
+          "time": "12:11 PM"
+        }
+      ]
+    },
+    {
+      "id": "invalid",
+      "title": "Invalid, retry, unknown reference",
+      "language": "en",
+      "first_name": "Maya",
+      "passed": true,
+      "steps": [
+        {
+          "customer": {
+            "kind": "say",
+            "text": "12345"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "Hmm, <b>12345</b> doesn't look like a booking reference.\n\nReferences look like <code>BK-12345</code> and are in your confirmation email. Please try again, or contact our support team if you can't find it.",
+            "buttons": [
+              [
+                {
+                  "text": "↩️ Try again",
+                  "callback_data": "bk:another::0"
+                },
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 2,
+          "booking_api_called": false,
+          "expect": "doesn't look like a booking reference",
+          "passed": true,
+          "time": "12:11 PM"
+        },
+        {
+          "customer": {
+            "kind": "tap",
+            "text": "↩️ Try again"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "Sure — send me the booking reference you'd like to check.",
+            "buttons": [],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 1,
+          "booking_api_called": false,
+          "expect": "send me the booking reference",
+          "passed": true,
+          "time": "12:11 PM"
+        },
+        {
+          "customer": {
+            "kind": "say",
+            "text": "BK-99999"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "🔍 I couldn't find a booking with the reference <b>BK-99999</b>.\n\nPlease check it against your confirmation email and send it again. If it still doesn't work, our support team will help.",
+            "buttons": [
+              [
+                {
+                  "text": "↩️ Try again",
+                  "callback_data": "bk:another::0"
+                },
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 110,
+          "booking_api_called": true,
+          "expect": "couldn't find a booking",
+          "passed": true,
+          "time": "12:11 PM"
+        }
+      ]
+    },
+    {
+      "id": "duplicate",
+      "title": "Same reference twice",
+      "language": "en",
+      "first_name": "Maya",
+      "passed": true,
+      "steps": [
+        {
+          "customer": {
+            "kind": "say",
+            "text": "BK-23094"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "❌ <b>Cancelled</b>\n<code>BK-23094</code> · Reservation for 6\n\n📅 Tue, Dec 1, 2026\n🕧 12:30 PM\n📍 Harbourfront · Main Hall\n\n🔔 <b>Recent changes</b>\n• Nov 25 — Cancelled at your request, refund issued\n• Nov 12 — Booking confirmed\n\n<i>Updated 12:11 PM</i>",
+            "buttons": [
+              [
+                {
+                  "text": "🔄 Refresh",
+                  "callback_data": "bk:refresh:BK-23094:0"
+                },
+                {
+                  "text": "🔎 Check another",
+                  "callback_data": "bk:another::0"
+                }
+              ],
+              [
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 100,
+          "booking_api_called": true,
+          "expect": "Cancelled",
+          "passed": true,
+          "time": "12:11 PM"
+        },
+        {
+          "customer": {
+            "kind": "say",
+            "text": "BK-23094"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "❌ <b>Cancelled</b>\n<code>BK-23094</code> · Reservation for 6\n\n📅 Tue, Dec 1, 2026\n🕧 12:30 PM\n📍 Harbourfront · Main Hall\n\n🔔 <b>Recent changes</b>\n• Nov 25 — Cancelled at your request, refund issued\n• Nov 12 — Booking confirmed\n\n<i>🔁 Same as your last check — no changes since 12:11 PM</i>",
+            "buttons": [
+              [
+                {
+                  "text": "🔄 Refresh",
+                  "callback_data": "bk:refresh:BK-23094:0"
+                },
+                {
+                  "text": "🔎 Check another",
+                  "callback_data": "bk:another::0"
+                }
+              ],
+              [
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 2,
+          "booking_api_called": false,
+          "expect": "Same as your last check",
+          "passed": true,
+          "time": "12:11 PM"
+        }
+      ]
+    },
+    {
+      "id": "multiple",
+      "title": "Two bookings, customer picks one",
+      "language": "en",
+      "first_name": "Maya",
+      "passed": true,
+      "steps": [
+        {
+          "customer": {
+            "kind": "say",
+            "text": "BK-30177"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "I found <b>2 bookings</b> under <b>BK-30177</b>. Which one would you like to see?",
+            "buttons": [
+              [
+                {
+                  "text": "Sat, Dec 5 · 10:00 AM · Riverside",
+                  "callback_data": "bk:pick:BK-30177:0"
+                }
+              ],
+              [
+                {
+                  "text": "Sat, Dec 12 · 10:00 AM · Riverside",
+                  "callback_data": "bk:pick:BK-30177:1"
+                }
+              ],
+              [
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 115,
+          "booking_api_called": true,
+          "expect": "2 bookings",
+          "passed": true,
+          "time": "12:11 PM"
+        },
+        {
+          "customer": {
+            "kind": "tap",
+            "text": "Sat, Dec 12"
+          },
+          "bot": {
+            "method": "editMessageText",
+            "html": "✅ <b>Confirmed</b>\n<code>BK-30177</code> · Group booking, day 2\n\n📅 Sat, Dec 12, 2026\n🕙 10:00 AM\n📍 Riverside · Studio A\n\n🔔 <b>Recent changes</b>\n• Nov 23 — Room changed from Studio B to Studio A\n• Nov 19 — Booking confirmed\n\n<i>Updated 12:11 PM</i>",
+            "buttons": [
+              [
+                {
+                  "text": "🔄 Refresh",
+                  "callback_data": "bk:refresh:BK-30177:0"
+                },
+                {
+                  "text": "🔎 Check another",
+                  "callback_data": "bk:another::0"
+                }
+              ],
+              [
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 3,
+          "booking_api_called": false,
+          "expect": "Group booking, day 2",
+          "passed": true,
+          "time": "12:11 PM"
+        }
+      ]
+    },
+    {
+      "id": "pick_then_slow_api",
+      "title": "Two bookings, then API hangs",
+      "language": "en",
+      "first_name": "Maya",
+      "passed": true,
+      "steps": [
+        {
+          "customer": {
+            "kind": "say",
+            "text": "BK-30177"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "I found <b>2 bookings</b> under <b>BK-30177</b>. Which one would you like to see?",
+            "buttons": [
+              [
+                {
+                  "text": "Sat, Dec 5 · 10:00 AM · Riverside",
+                  "callback_data": "bk:pick:BK-30177:0"
+                }
+              ],
+              [
+                {
+                  "text": "Sat, Dec 12 · 10:00 AM · Riverside",
+                  "callback_data": "bk:pick:BK-30177:1"
+                }
+              ],
+              [
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 5,
+          "booking_api_called": false,
+          "expect": "2 bookings",
+          "passed": true,
+          "time": "12:11 PM"
+        },
+        {
+          "customer": {
+            "kind": "say",
+            "text": "BK-40800"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "⏱ I couldn't check <b>BK-40800</b> just now — our booking system isn't responding.\n\nPlease try again in a minute. Your booking itself is not affected.",
+            "buttons": [
+              [
+                {
+                  "text": "↩️ Try again",
+                  "callback_data": "bk:refresh:BK-40800:0"
+                },
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": true
+          },
+          "latency_ms": 2516,
+          "booking_api_called": true,
+          "expect": "isn't responding",
+          "passed": true,
+          "time": "12:11 PM"
+        }
+      ]
+    },
+    {
+      "id": "refresh",
+      "title": "Rescheduled + Refresh button",
+      "language": "en",
+      "first_name": "Maya",
+      "passed": true,
+      "steps": [
+        {
+          "customer": {
+            "kind": "say",
+            "text": "BK-67402"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "🔁 <b>Rescheduled</b>\n<code>BK-67402</code> · Reservation for 3\n\n📅 Sun, Dec 6, 2026\n🕠 5:30 PM\n📍 Old Town · Terrace\n\n🔔 <b>Recent changes</b>\n• Nov 24 — Moved from Sat, Dec 5 to Sun, Dec 6\n• Nov 18 — Booking confirmed\n\n<i>Updated 12:11 PM</i>",
+            "buttons": [
+              [
+                {
+                  "text": "🔄 Refresh",
+                  "callback_data": "bk:refresh:BK-67402:0"
+                },
+                {
+                  "text": "🔎 Check another",
+                  "callback_data": "bk:another::0"
+                }
+              ],
+              [
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 110,
+          "booking_api_called": true,
+          "expect": "Rescheduled",
+          "passed": true,
+          "time": "12:11 PM"
+        },
+        {
+          "customer": {
+            "kind": "tap",
+            "text": "🔄 Refresh"
+          },
+          "bot": {
+            "method": "editMessageText",
+            "html": "🔁 <b>Rescheduled</b>\n<code>BK-67402</code> · Reservation for 3\n\n📅 Sun, Dec 6, 2026\n🕠 5:30 PM\n📍 Old Town · Terrace\n\n🔔 <b>Recent changes</b>\n• Nov 24 — Moved from Sat, Dec 5 to Sun, Dec 6\n• Nov 18 — Booking confirmed\n\n<i>Updated 12:11 PM</i>",
+            "buttons": [
+              [
+                {
+                  "text": "🔄 Refresh",
+                  "callback_data": "bk:refresh:BK-67402:0"
+                },
+                {
+                  "text": "🔎 Check another",
+                  "callback_data": "bk:another::0"
+                }
+              ],
+              [
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [
+              "No changes since 12:11 PM"
+            ],
+            "typing": false
+          },
+          "latency_ms": 4,
+          "booking_api_called": false,
+          "expect": "Rescheduled",
+          "passed": true,
+          "time": "12:11 PM"
+        }
+      ]
+    },
+    {
+      "id": "outage",
+      "title": "Booking API down (HTTP 503)",
+      "language": "en",
+      "first_name": "Maya",
+      "passed": true,
+      "steps": [
+        {
+          "customer": {
+            "kind": "say",
+            "text": "BK-50300"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "⏱ I couldn't check <b>BK-50300</b> just now — our booking system isn't responding.\n\nPlease try again in a minute. Your booking itself is not affected.",
+            "buttons": [
+              [
+                {
+                  "text": "↩️ Try again",
+                  "callback_data": "bk:refresh:BK-50300:0"
+                },
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 191,
+          "booking_api_called": true,
+          "expect": "isn't responding",
+          "passed": true,
+          "time": "12:11 PM"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "Asks for a real person",
+      "language": "en",
+      "first_name": "Maya",
+      "passed": true,
+      "steps": [
+        {
+          "customer": {
+            "kind": "say",
+            "text": "Can I talk to a real person?"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "💬 Our support team is happy to help with changes, cancellations or anything else about your booking.",
+            "buttons": [
+              [
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 3,
+          "booking_api_called": false,
+          "expect": "support team",
+          "passed": true,
+          "time": "12:11 PM"
+        }
+      ]
+    },
+    {
+      "id": "out_of_scope",
+      "title": "Sales question (out of scope)",
+      "language": "en",
+      "first_name": "Maya",
+      "passed": true,
+      "steps": [
+        {
+          "customer": {
+            "kind": "say",
+            "text": "Can you recommend something new to book?"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "I can only check the status of existing bookings. Send me a booking reference and I'll look it up — or contact our team for anything else.",
+            "buttons": [
+              [
+                {
+                  "text": "💬 Contact support",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 2,
+          "booking_api_called": false,
+          "expect": "only check the status",
+          "passed": true,
+          "time": "12:11 PM"
+        }
+      ]
+    },
+    {
+      "id": "french",
+      "title": "French-speaking customer",
+      "language": "fr",
+      "first_name": "Élodie",
+      "passed": true,
+      "steps": [
+        {
+          "customer": {
+            "kind": "say",
+            "text": "Bonjour"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "👋 Bonjour Élodie ! Vérifions votre réservation.\n\nEnvoyez-moi votre <b>numéro de réservation</b> — il figure dans votre courriel de confirmation et ressemble à <code>BK-12345</code>.",
+            "buttons": [],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 1,
+          "booking_api_called": false,
+          "expect": "Bonjour Élodie",
+          "passed": true,
+          "time": "12:11 PM"
+        },
+        {
+          "customer": {
+            "kind": "say",
+            "text": "BK-48213"
+          },
+          "bot": {
+            "method": "sendMessage",
+            "html": "✅ <b>Confirmée</b>\n<code>BK-48213</code> · Reservation for 4\n\n📅 ven. 4 déc. 2026\n🕖 19 h 00\n📍 Harbourfront · Room 2, 2nd floor\n\n🔔 <b>Derniers changements</b>\n• 26 nov. — Time changed from 6:30 PM to 7:00 PM\n• 20 nov. — Booking confirmed\n\n<i>Mis à jour à 12 h 11</i>",
+            "buttons": [
+              [
+                {
+                  "text": "🔄 Actualiser",
+                  "callback_data": "bk:refresh:BK-48213:0"
+                },
+                {
+                  "text": "🔎 Vérifier une autre",
+                  "callback_data": "bk:another::0"
+                }
+              ],
+              [
+                {
+                  "text": "💬 Contacter le soutien",
+                  "url": "https://example.com/help"
+                }
+              ]
+            ],
+            "toasts": [],
+            "typing": false
+          },
+          "latency_ms": 1,
+          "booking_api_called": false,
+          "expect": "Confirmée",
+          "passed": true,
+          "time": "12:11 PM"
+        }
+      ]
+    }
+  ]
+}

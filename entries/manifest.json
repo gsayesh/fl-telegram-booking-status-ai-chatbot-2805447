@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "html": "entry-1.html",
+      "width": 1600,
+      "height": 1200,
+      "scale": 2,
+      "detail": "entry-1-detail.html",
+      "detail_width": 1600,
+      "detail_height": 2000,
+      "title": "Telegram Booking-Status Bot - working + tested",
+      "description": "A working Telegram bot (Python 3.12, aiogram 3): greets the customer, finds the booking reference even inside a sentence, queries your booking API and replies with status, date, time, location and recent changes; invalid, unknown or repeated references get Try again and Contact support, and a hanging API still gets an answer in 2.5 s. Chats are the bot's real output from a Docker end-to-end run with a mock API (12/12 scenarios, 41 tests, 112 ms median); boards in navy and Telegram blue, Manrope + JetBrains Mono. On award: full source, Dockerfile + docker-compose (docker compose up -d), .env.example with secrets outside the code, API field mapping in YAML, mock API, tests, admin README (setup, env vars, intents, deploy) and a hand-off screen-share on Freelancer. Unlimited revisions, any change (colour, font, layout, text) delivered within a few hours - rate or comment and I will revise.",
+      "pdf": false
+    }
+  ]
+}

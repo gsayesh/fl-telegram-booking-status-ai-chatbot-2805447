@@ -1,0 +1,230 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Booking-status bot · presentation board</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"><style>
+
+.ph{--k:1;width:calc(417px*var(--k));height:calc(876px*var(--k));position:relative;flex:none}
+.ph-in{position:absolute;left:0;top:0;width:417px;height:876px;transform:scale(var(--k));transform-origin:0 0}
+.frame{position:absolute;inset:0;border-radius:70px;padding:4px;background:linear-gradient(150deg,#c9ced5 0%,#6c727a 18%,#3a3e44 42%,#55595f 62%,#9aa0a8 82%,#d5d9de 100%);
+  box-shadow:0 0 0 1px rgba(0,0,0,.55),0 2px 1px rgba(255,255,255,.08) inset}
+.bezel{position:absolute;inset:4px;border-radius:66px;background:#050607;padding:8px}
+.btn-side{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#3d4146,#8c9198)}
+.screen{position:absolute;inset:12px;border-radius:57px;overflow:hidden;background:#b9d4ad;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#000;-webkit-font-smoothing:antialiased}
+.wall{position:absolute;inset:0;background:
+  radial-gradient(130% 70% at 0% 0%,#e6ecc6 0%,rgba(230,236,198,0) 60%),
+  radial-gradient(90% 60% at 100% 20%,#9fcaa2 0%,rgba(159,202,162,0) 70%),
+  radial-gradient(110% 70% at 0% 100%,#93c3a3 0%,rgba(147,195,163,0) 65%),
+  radial-gradient(100% 70% at 100% 100%,#d6dca2 0%,rgba(214,220,162,0) 65%),#b7d5ae}
+.wall::after{content:"";position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260' fill='none' stroke='%23284f39' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(18 20) rotate(-12)'><rect x='0' y='4' width='26' height='22' rx='4'/><path d='M0 11h26M7 0v7M19 0v7'/><path d='M8 18l4 3 6-7'/></g><g transform='translate(92 14)'><circle cx='13' cy='13' r='12'/><path d='M13 6v7l5 3'/></g><g transform='translate(176 26) rotate(10)'><path d='M12 31s-11-10-11-18a11 11 0 0 1 22 0c0 8-11 18-11 18z'/><circle cx='12' cy='13' r='4'/></g><g transform='translate(40 96) rotate(8)'><path d='M0 6a3 3 0 0 0 0 0h34v7a4 4 0 0 0 0 8v7H0v-7a4 4 0 0 0 0-8z'/><path d='M23 6v22' stroke-dasharray='3 3'/></g><g transform='translate(128 98) rotate(-8)'><path d='M4 22V13a10 10 0 0 1 20 0v9l3 4H1z'/><path d='M10 30a4 4 0 0 0 8 0'/></g><g transform='translate(204 108)'><circle cx='12' cy='12' r='11'/><path d='M7 12l3.5 3.5L17 9'/></g><g transform='translate(16 182) rotate(14)'><path d='M12 1l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L12 17.5l-6.4 3.4 1.2-7.2L1.6 8.6l7.2-1z'/></g><g transform='translate(98 186) rotate(-6)'><rect x='0' y='0' width='30' height='22' rx='4'/><path d='M1 3l14 10L29 3'/></g><g transform='translate(180 182) rotate(6)'><rect x='0' y='6' width='28' height='20' rx='4'/><path d='M9 6V3h10v3M0 14h28'/></g></svg>");background-size:260px 260px}
+.island{position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:6}
+.sbar{position:absolute;top:0;left:0;right:0;height:54px;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 50px;font:600 17px/1 -apple-system,"SF Pro Text",sans-serif;letter-spacing:-.2px}
+.sbar .ic{display:flex;gap:6px;align-items:center}
+.nav{position:absolute;top:0;left:0;right:0;height:108px;z-index:4;background:rgba(248,248,248,.86);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:.5px solid rgba(0,0,0,.16)}
+.nav .back{position:absolute;left:10px;top:66px;display:flex;align-items:center;gap:3px;color:#2481cc;font-size:17px}
+.nav .ttl{position:absolute;left:0;right:0;top:61px;text-align:center}
+.nav .ttl b{display:block;font-size:17px;font-weight:600;letter-spacing:-.25px}
+.nav .ttl span{display:block;font-size:13px;color:#8e8e93;margin-top:2px}
+.nav .ava{position:absolute;right:14px;top:60px;width:40px;height:40px;border-radius:50%;background:linear-gradient(160deg,#6ec7ff,#2a8ae0);display:flex;align-items:center;justify-content:center}
+.chat{position:absolute;top:0;left:0;right:0;bottom:84px;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 8px;overflow:hidden}
+.day{align-self:center;margin:8px 0 10px;padding:3px 10px;border-radius:12px;background:rgba(40,70,48,.30);color:#fff;font-size:13.5px;font-weight:600;backdrop-filter:blur(8px)}
+.msg{position:relative;max-width:318px;padding:6px 12px 7px;margin-top:3px;font-size:17px;line-height:22px;letter-spacing:-.3px;border-radius:18px;word-wrap:break-word}
+.msg .t::after{content:"";display:inline-block;width:var(--tw,56px);height:1px}
+.msg .tm{position:absolute;right:11px;bottom:5px;font-size:11.5px;line-height:13px;letter-spacing:0;display:flex;align-items:center;gap:2px}
+.in{align-self:flex-start;margin-left:8px;background:#fff;border-bottom-left-radius:6px}
+.in .tm{color:#9aa3ab}
+.out{align-self:flex-end;margin-right:8px;background:#e1fec6;border-bottom-right-radius:6px;--tw:72px}
+.out .tm{color:#4fae4e}
+.msg.tail.in::before{content:"";position:absolute;left:-6px;bottom:0;width:12px;height:16px;background:radial-gradient(circle at 0 0,transparent 11.5px,#fff 12px)}
+.msg.tail.out::before{content:"";position:absolute;right:-6px;bottom:0;width:12px;height:16px;background:radial-gradient(circle at 100% 0,transparent 11.5px,#e1fec6 12px)}
+.gap{height:9px;flex:none}
+.msg b{font-weight:600}
+.msg code{font-family:"SF Mono",Menlo,monospace;font-size:15.5px;letter-spacing:-.2px;background:rgba(0,0,0,.055);border-radius:4px;padding:0 3px;white-space:nowrap}
+.msg .cmd{color:#2481cc}
+.mg{align-self:flex-start;margin-left:8px;max-width:318px;display:flex;flex-direction:column;align-items:stretch}
+.mg .msg{align-self:stretch;margin-left:0;max-width:none}
+.kb{margin:3px 0 0;display:flex;flex-direction:column;gap:3px}
+.kbr{display:flex;gap:3px}
+.kbb{position:relative;flex:1;height:41px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-radius:9px;background:rgba(43,82,55,.36);backdrop-filter:blur(10px) saturate(140%);color:#fff;font-size:15px;font-weight:600;letter-spacing:-.2px;white-space:nowrap}
+.kbr:last-child .kbb:first-child{border-bottom-left-radius:17px}
+.kbr:last-child .kbb:last-child{border-bottom-right-radius:17px}
+.kbb.url::after{content:"";position:absolute;right:6px;top:6px;width:7px;height:7px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path d='M1.5 6.5l5-5M2.5 1.5h4v4' stroke='white' stroke-width='1.3' fill='none' stroke-linecap='round'/></svg>") no-repeat center/contain}
+.typing{color:#2481cc}
+.inp{position:absolute;left:0;right:0;bottom:0;height:84px;z-index:4;background:rgba(246,246,246,.94);border-top:.5px solid rgba(0,0,0,.14);display:flex;align-items:flex-start;gap:9px;padding:8px 12px 0 10px}
+.inp .menu{height:34px;padding:0 12px 0 10px;border-radius:17px;background:#2a9ef1;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.inp .fld{flex:1;height:34px;border-radius:17px;background:#fff;border:.5px solid #d9d9dd;display:flex;align-items:center;padding:0 13px;color:#b0b0b6;font-size:17px}
+.inp .home{position:absolute;left:50%;bottom:8px;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:#111}
+
+.term{background:#0b121d;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px rgba(0,0,0,.42);overflow:hidden;position:relative}
+.term .bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#151e2c;border-bottom:1px solid rgba(255,255,255,.06)}
+.term .bar i{width:12px;height:12px;border-radius:50%;display:block;flex:none}
+.term .bar span{position:absolute;left:0;right:0;text-align:center;font:500 13px/38px 'JetBrains Mono',monospace;color:#7d8da3;top:0}
+.term pre{margin:0;padding:14px 18px;font:400 14px/1.62 'JetBrains Mono',monospace;color:#c8d3e1;white-space:pre;overflow:hidden}
+.term .pr{color:#7ee787}.term .cm{color:#fff;font-weight:700}.term .dim{color:#6f8096}.term .ok{color:#4ade80}.term .bad{color:#f87171}
+.term .b{font-weight:700}.term .num{color:#fbbf24}.term .b1{color:#5cc8f0}.term .e1{color:#b69cff}.term .sum{color:#fff;font-weight:700}
+
+*{box-sizing:border-box}
+html,body{margin:0;width:1600px;height:2000px;overflow:hidden}
+body{background:#eef2f6;font-family:Manrope,sans-serif;color:#122033;position:relative}
+.hdr{position:absolute;left:0;top:0;width:1600px;height:330px;background:radial-gradient(900px 500px at 25% 0%,#1d3858 0%,#0f2036 55%,#0b1828 100%);color:#fff}
+.eyebrow{font:500 14px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+.hl{position:absolute;left:80px;top:60px;width:840px;display:flex;flex-direction:column}
+.hl .eyebrow{color:#7fbbe9;margin-bottom:22px}
+.hl h1{margin:0 0 18px;font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-1.4px}
+.hl p{margin:0;font-size:19px;line-height:1.55;color:#b9c8d8}
+.stats{position:absolute;left:972px;top:56px;width:548px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{height:112px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);padding:17px 20px}
+.stat b{display:block;font-size:36px;line-height:1;font-weight:800;letter-spacing:-.8px}
+.stat span{display:block;margin-top:9px;font-size:14px;line-height:1.32;color:#a9bbcf}
+.stat.g b{color:#5be39a}
+.sec{position:absolute;left:80px;right:80px;display:flex;align-items:baseline;justify-content:space-between}
+.sec .eyebrow{color:#2a7fc4}
+.sec em{font-style:normal;font-size:15px;color:#5f7186}
+.cols{position:absolute;left:50px;top:412px;width:1500px;display:flex;justify-content:space-between}
+.col{width:345px;display:flex;flex-direction:column;align-items:center}
+.cap{width:345px;height:120px;padding:0 4px}
+.cap h3{margin:0;display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
+.cap h3 i{flex:none;width:30px;height:30px;border-radius:50%;background:#122033;color:#fff;font:700 15px/30px 'JetBrains Mono',monospace;text-align:center;font-style:normal}
+.cap p{margin:9px 0 0;font-size:15px;line-height:1.47;color:#4c5e73}
+.chip{display:inline-block;margin-top:20px;font:600 13px/1 'JetBrains Mono',monospace;padding:7px 11px;border-radius:8px;background:#dcf3e5;color:#11733f;white-space:nowrap}
+.chip.am{background:#fff0d6;color:#8a5300}
+.cols .ph{filter:drop-shadow(0 26px 30px rgba(16,32,51,.22)) drop-shadow(0 4px 8px rgba(16,32,51,.18))}
+.card{position:absolute;top:1318px;height:552px;background:#fff;border-radius:20px;box-shadow:0 1px 0 rgba(16,32,51,.04),0 10px 30px rgba(16,32,51,.08);padding:26px 26px}
+.card h4{margin:0 0 16px;font:700 13px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#2a7fc4}
+.node{border-radius:14px;padding:9px 16px;background:#f3f6f9;box-shadow:inset 0 0 0 1px #dfe6ee}
+.node b{display:block;font-size:16px;font-weight:800}
+.node > span{display:block;font-size:13.5px;line-height:1.4;color:#56687c;margin-top:2px}
+.node.bot{background:#0f2036;box-shadow:none;color:#fff;padding:12px 16px 13px}
+.node.bot > span{color:#a9bbcf}
+.node.bot ul{margin:9px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.node.bot li{font-size:12.5px;line-height:1.3;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.08);color:#dce6f1}
+.node.bot li.ai{grid-column:1/3;background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);border-radius:8px;color:#b9c8d8}
+.node.api{background:#e6f4eb;box-shadow:inset 0 0 0 1px #bfe3cc}
+.arrow{height:29px;display:flex;align-items:center;gap:12px;padding-left:26px;font:500 12px/1.3 'JetBrains Mono',monospace;color:#56687c}
+.arrow::before{content:"";flex:none;width:2px;height:100%;background:#9fb4ca}
+.files{margin-top:14px;padding-top:12px;border-top:1px solid #e6ecf2;font-size:13.5px;color:#56687c}
+.files div{display:flex;flex-wrap:nowrap;gap:5px;margin-top:8px}
+.files code{font:500 11.6px/1 'JetBrains Mono',monospace;background:#eef2f6;border-radius:6px;padding:6px 7px;color:#122033}
+.crit{display:flex;gap:14px;padding:14px 0;border-top:1px solid #e6ecf2}
+.crit:first-of-type{border-top:0;padding-top:2px}
+.crit .ck{flex:none;width:28px;height:28px;border-radius:50%;background:#22a35a;display:flex;align-items:center;justify-content:center}
+.crit strong{display:block;font-size:16.5px;line-height:1.3;font-weight:800;letter-spacing:-.2px}
+.crit p{margin:5px 0 0;font-size:14.2px;line-height:1.5;color:#4c5e73}
+.crit p b{color:#122033}
+.crit code,.mono{font-family:'JetBrains Mono',monospace;font-size:.9em;background:#eef2f6;border-radius:5px;padding:1px 5px;color:#122033}
+.cmdline{display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:12px;background:#0f2036;color:#fff;font:500 18px/1 'JetBrains Mono',monospace}
+.cmdline span{color:#7ee787}
+.proofnote{position:absolute;left:26px;right:26px;bottom:24px;padding-top:14px;border-top:1px solid #e6ecf2;font-size:13.5px;line-height:1.45;color:#56687c}
+.cmdnote{margin:10px 0 14px;font-size:13.5px;color:#56687c}
+.rcv{position:absolute;left:50px;top:1896px;width:1500px;height:64px;border-radius:16px;background:#0f2036;display:flex;align-items:center;gap:22px;padding:0 26px;color:#fff}
+.rcv .eyebrow{color:#7fbbe9;font-size:12.5px;white-space:nowrap}
+.rcv ul{margin:0;padding:0;list-style:none;display:flex;gap:10px;flex-wrap:nowrap}
+.rcv li{font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);white-space:nowrap}
+
+.card .term pre{font-size:12px;line-height:1.62;padding:12px 14px}
+</style></head><body>
+<div class="hdr">
+  <div class="hl">
+    <div class="eyebrow">Telegram bot · Python 3.12 · aiogram 3 · Docker Compose</div>
+    <h1>Booking status in one message.</h1>
+    <p>Greets the customer, finds the booking reference (even inside a sentence), checks your booking API and replies with status, date, time, location and recent changes. Wrong references get a polite retry and a way to reach support.</p>
+  </div>
+  <div class="stats">
+    <div class="stat g"><b>12/12</b><span>end-to-end chats passed,<br>real bot running in Docker</span></div>
+    <div class="stat"><b>41</b><span>automated tests<br>passing (pytest)</span></div>
+    <div class="stat"><b>112 ms</b><span>median reply that includes<br>a booking-API lookup</span></div>
+    <div class="stat"><b>2.52 s</b><span>worst case, booking API<br>hangs (limit 3 s)</span></div>
+  </div>
+</div>
+<div class="sec" style="top:370px"><span class="eyebrow">The bot’s real replies</span><em>Text and buttons are the exact output of the end-to-end run, shown in a Telegram-style frame</em></div>
+<div class="cols"><div class="col"><div class="cap"><h3><i>1</i>Real-time status</h3><p>Greets the customer, finds the reference inside a sentence and returns status, date, time, location and changes.</p></div><div class="ph " style="--k:0.8;"><div class="ph-in">
+  <div class="btn-side" style="left:-3px;top:178px;height:34px"></div><div class="btn-side" style="left:-3px;top:236px;height:64px"></div>
+  <div class="btn-side" style="left:-3px;top:314px;height:64px"></div><div class="btn-side" style="right:-3px;top:260px;height:100px"></div>
+  <div class="frame"><div class="bezel"></div></div>
+  <div class="screen">
+    <div class="wall"></div>
+    <div class="chat"><div class="msg out tail"><span class="t"><span class="cmd">/start</span></span><span class="tm">12:11 PM <svg width="17" height="10" viewBox="0 0 17 10" fill="none" stroke="#4fae4e" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.4l3 3L10.4 1.6"/><path d="M7.4 8.2l.6.6L14.4 1.6"/></svg></span></div><div class="gap"></div><div class="msg in tail" style="--tw:56px"><span class="t">👋 Hi Maya! Let's check your booking.<br><br>Send me your <b>booking reference</b> — it's in your confirmation email and looks like <code>BK-12345</code>.</span><span class="tm">12:11 PM</span></div><div class="gap"></div><div class="msg out tail"><span class="t">Hi! Is my booking bk-48213 still on for Friday?</span><span class="tm">12:11 PM <svg width="17" height="10" viewBox="0 0 17 10" fill="none" stroke="#4fae4e" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.4l3 3L10.4 1.6"/><path d="M7.4 8.2l.6.6L14.4 1.6"/></svg></span></div><div class="gap"></div><div class="mg"><div class="msg in" style="--tw:56px"><span class="t">✅ <b>Confirmed</b><br><code>BK-48213</code> · Reservation for 4<br><br>📅 Fri, Dec 4, 2026<br>🕖 7:00 PM<br>📍 Harbourfront · Room 2, 2nd floor<br><br>🔔 <b>Recent changes</b><br>• Nov 26 — Time changed from 6:30 PM to 7:00 PM<br>• Nov 20 — Booking confirmed<br><br><i>Updated 12:11 PM</i></span><span class="tm">12:11 PM</span></div><div class="kb"><div class="kbr"><div class="kbb">🔄 Refresh</div><div class="kbb">🔎 Check another</div></div><div class="kbr"><div class="kbb url">💬 Contact support</div></div></div></div></div>
+    <div class="nav"><div class="back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="#2481cc" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chats</span></div>
+      <div class="ttl"><b>Booking Status</b><span class="">bot</span></div>
+      <div class="ava"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 15l2.5 2.4 4.6-4.9"/></svg></div></div>
+    <div class="sbar"><span>12:11</span><span class="ic"><svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.2" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.4" y="3" width="3.2" height="9" rx="1"/><rect x="15.6" y="0" width="3.2" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.3c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8.5.5 11 11 0 0 0 .8 3.6L2 4.9a9.3 9.3 0 0 1 6.5-2.6z"/><path d="M8.5 5.8c1.5 0 2.9.6 3.9 1.6l1.2-1.3a7.3 7.3 0 0 0-10.2 0l1.2 1.3c1-1 2.4-1.6 3.9-1.6z"/><path d="M8.5 9.2c.6 0 1.1.2 1.5.6L8.5 11.5 7 9.8c.4-.4.9-.6 1.5-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2.2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".45"/></svg></span></div>
+    <div class="island"></div>
+    <div class="inp"><div class="menu"><svg width="15" height="12" viewBox="0 0 15 12" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5h12M1.5 6h12M1.5 10.5h12"/></svg>Menu</div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"><path d="M20 11.5l-7.6 7.6a5 5 0 0 1-7.1-7.1l8.3-8.3a3.4 3.4 0 0 1 4.8 4.8l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg><div class="fld">Message</div><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2" width="8" height="13" rx="4"/><path d="M3.5 11.5a7.5 7.5 0 0 0 15 0M11 19v3"/></svg><div class="home"></div></div>
+  </div></div></div><span class="chip ">132 ms · live booking-API lookup</span></div><div class="col"><div class="cap"><h3><i>2</i>Invalid or unknown</h3><p>A malformed reference never reaches the API. An unknown one gets Try again + Contact support.</p></div><div class="ph " style="--k:0.8;"><div class="ph-in">
+  <div class="btn-side" style="left:-3px;top:178px;height:34px"></div><div class="btn-side" style="left:-3px;top:236px;height:64px"></div>
+  <div class="btn-side" style="left:-3px;top:314px;height:64px"></div><div class="btn-side" style="right:-3px;top:260px;height:100px"></div>
+  <div class="frame"><div class="bezel"></div></div>
+  <div class="screen">
+    <div class="wall"></div>
+    <div class="chat"><div class="day">Today</div><div class="msg out tail"><span class="t">12345</span><span class="tm">12:11 PM <svg width="17" height="10" viewBox="0 0 17 10" fill="none" stroke="#4fae4e" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.4l3 3L10.4 1.6"/><path d="M7.4 8.2l.6.6L14.4 1.6"/></svg></span></div><div class="gap"></div><div class="mg"><div class="msg in" style="--tw:56px"><span class="t">Hmm, <b>12345</b> doesn't look like a booking reference.<br><br>References look like <code>BK-12345</code> and are in your confirmation email. Please try again, or contact our support team if you can't find it.</span><span class="tm">12:11 PM</span></div><div class="kb"><div class="kbr"><div class="kbb">↩️ Try again</div><div class="kbb url">💬 Contact support</div></div></div></div><div class="gap"></div><div class="msg in tail" style="--tw:56px"><span class="t">Sure — send me the booking reference you'd like to check.</span><span class="tm">12:11 PM</span></div><div class="gap"></div><div class="msg out tail"><span class="t">BK-99999</span><span class="tm">12:11 PM <svg width="17" height="10" viewBox="0 0 17 10" fill="none" stroke="#4fae4e" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.4l3 3L10.4 1.6"/><path d="M7.4 8.2l.6.6L14.4 1.6"/></svg></span></div><div class="gap"></div><div class="mg"><div class="msg in" style="--tw:56px"><span class="t">🔍 I couldn't find a booking with the reference <b>BK-99999</b>.<br><br>Please check it against your confirmation email and send it again. If it still doesn't work, our support team will help.</span><span class="tm">12:11 PM</span></div><div class="kb"><div class="kbr"><div class="kbb">↩️ Try again</div><div class="kbb url">💬 Contact support</div></div></div></div></div>
+    <div class="nav"><div class="back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="#2481cc" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chats</span></div>
+      <div class="ttl"><b>Booking Status</b><span class="">bot</span></div>
+      <div class="ava"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 15l2.5 2.4 4.6-4.9"/></svg></div></div>
+    <div class="sbar"><span>12:11</span><span class="ic"><svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.2" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.4" y="3" width="3.2" height="9" rx="1"/><rect x="15.6" y="0" width="3.2" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.3c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8.5.5 11 11 0 0 0 .8 3.6L2 4.9a9.3 9.3 0 0 1 6.5-2.6z"/><path d="M8.5 5.8c1.5 0 2.9.6 3.9 1.6l1.2-1.3a7.3 7.3 0 0 0-10.2 0l1.2 1.3c1-1 2.4-1.6 3.9-1.6z"/><path d="M8.5 9.2c.6 0 1.1.2 1.5.6L8.5 11.5 7 9.8c.4-.4.9-.6 1.5-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2.2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".45"/></svg></span></div>
+    <div class="island"></div>
+    <div class="inp"><div class="menu"><svg width="15" height="12" viewBox="0 0 15 12" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5h12M1.5 6h12M1.5 10.5h12"/></svg>Menu</div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"><path d="M20 11.5l-7.6 7.6a5 5 0 0 1-7.1-7.1l8.3-8.3a3.4 3.4 0 0 1 4.8 4.8l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg><div class="fld">Message</div><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2" width="8" height="13" rx="4"/><path d="M3.5 11.5a7.5 7.5 0 0 0 15 0M11 19v3"/></svg><div class="home"></div></div>
+  </div></div></div><span class="chip ">bad format: no API call · unknown: 110 ms</span></div><div class="col"><div class="cap"><h3><i>3</i>Same reference twice</h3><p>The repeat comes from a 30-second cache, marked “no changes since …”. Only one booking-API call.</p></div><div class="ph " style="--k:0.8;"><div class="ph-in">
+  <div class="btn-side" style="left:-3px;top:178px;height:34px"></div><div class="btn-side" style="left:-3px;top:236px;height:64px"></div>
+  <div class="btn-side" style="left:-3px;top:314px;height:64px"></div><div class="btn-side" style="right:-3px;top:260px;height:100px"></div>
+  <div class="frame"><div class="bezel"></div></div>
+  <div class="screen">
+    <div class="wall"></div>
+    <div class="chat"><div class="msg out tail"><span class="t">BK-23094</span><span class="tm">12:11 PM <svg width="17" height="10" viewBox="0 0 17 10" fill="none" stroke="#4fae4e" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.4l3 3L10.4 1.6"/><path d="M7.4 8.2l.6.6L14.4 1.6"/></svg></span></div><div class="gap"></div><div class="mg"><div class="msg in" style="--tw:56px"><span class="t">❌ <b>Cancelled</b><br><code>BK-23094</code> · Reservation for 6<br><br>📅 Tue, Dec 1, 2026<br>🕧 12:30 PM<br>📍 Harbourfront · Main Hall<br><br>🔔 <b>Recent changes</b><br>• Nov 25 — Cancelled at your request, refund issued<br>• Nov 12 — Booking confirmed<br><br><i>Updated 12:11 PM</i></span><span class="tm">12:11 PM</span></div><div class="kb"><div class="kbr"><div class="kbb">🔄 Refresh</div><div class="kbb">🔎 Check another</div></div><div class="kbr"><div class="kbb url">💬 Contact support</div></div></div></div><div class="gap"></div><div class="msg out tail"><span class="t">BK-23094</span><span class="tm">12:11 PM <svg width="17" height="10" viewBox="0 0 17 10" fill="none" stroke="#4fae4e" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.4l3 3L10.4 1.6"/><path d="M7.4 8.2l.6.6L14.4 1.6"/></svg></span></div><div class="gap"></div><div class="mg"><div class="msg in" style="--tw:56px"><span class="t">❌ <b>Cancelled</b><br><code>BK-23094</code> · Reservation for 6<br><br>📅 Tue, Dec 1, 2026<br>🕧 12:30 PM<br>📍 Harbourfront · Main Hall<br><br>🔔 <b>Recent changes</b><br>• Nov 25 — Cancelled at your request, refund issued<br>• Nov 12 — Booking confirmed<br><br><i>🔁 Same as your last check — no changes since 12:11 PM</i></span><span class="tm">12:11 PM</span></div><div class="kb"><div class="kbr"><div class="kbb">🔄 Refresh</div><div class="kbb">🔎 Check another</div></div><div class="kbr"><div class="kbb url">💬 Contact support</div></div></div></div></div>
+    <div class="nav"><div class="back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="#2481cc" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chats</span></div>
+      <div class="ttl"><b>Booking Status</b><span class="">bot</span></div>
+      <div class="ava"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 15l2.5 2.4 4.6-4.9"/></svg></div></div>
+    <div class="sbar"><span>12:11</span><span class="ic"><svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.2" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.4" y="3" width="3.2" height="9" rx="1"/><rect x="15.6" y="0" width="3.2" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.3c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8.5.5 11 11 0 0 0 .8 3.6L2 4.9a9.3 9.3 0 0 1 6.5-2.6z"/><path d="M8.5 5.8c1.5 0 2.9.6 3.9 1.6l1.2-1.3a7.3 7.3 0 0 0-10.2 0l1.2 1.3c1-1 2.4-1.6 3.9-1.6z"/><path d="M8.5 9.2c.6 0 1.1.2 1.5.6L8.5 11.5 7 9.8c.4-.4.9-.6 1.5-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2.2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".45"/></svg></span></div>
+    <div class="island"></div>
+    <div class="inp"><div class="menu"><svg width="15" height="12" viewBox="0 0 15 12" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5h12M1.5 6h12M1.5 10.5h12"/></svg>Menu</div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"><path d="M20 11.5l-7.6 7.6a5 5 0 0 1-7.1-7.1l8.3-8.3a3.4 3.4 0 0 1 4.8 4.8l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg><div class="fld">Message</div><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2" width="8" height="13" rx="4"/><path d="M3.5 11.5a7.5 7.5 0 0 0 15 0M11 19v3"/></svg><div class="home"></div></div>
+  </div></div></div><span class="chip ">2nd answer 2 ms · 1 API call in total</span></div><div class="col"><div class="cap"><h3><i>4</i>Two bookings · slow API</h3><p>The customer picks the right booking. A hanging API still gets a polite answer, not silence.</p></div><div class="ph " style="--k:0.8;"><div class="ph-in">
+  <div class="btn-side" style="left:-3px;top:178px;height:34px"></div><div class="btn-side" style="left:-3px;top:236px;height:64px"></div>
+  <div class="btn-side" style="left:-3px;top:314px;height:64px"></div><div class="btn-side" style="right:-3px;top:260px;height:100px"></div>
+  <div class="frame"><div class="bezel"></div></div>
+  <div class="screen">
+    <div class="wall"></div>
+    <div class="chat"><div class="day">Today</div><div class="msg out tail"><span class="t">BK-30177</span><span class="tm">12:11 PM <svg width="17" height="10" viewBox="0 0 17 10" fill="none" stroke="#4fae4e" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.4l3 3L10.4 1.6"/><path d="M7.4 8.2l.6.6L14.4 1.6"/></svg></span></div><div class="gap"></div><div class="mg"><div class="msg in" style="--tw:56px"><span class="t">I found <b>2 bookings</b> under <b>BK-30177</b>. Which one would you like to see?</span><span class="tm">12:11 PM</span></div><div class="kb"><div class="kbr"><div class="kbb">Sat, Dec 5 · 10:00 AM · Riverside</div></div><div class="kbr"><div class="kbb">Sat, Dec 12 · 10:00 AM · Riverside</div></div><div class="kbr"><div class="kbb url">💬 Contact support</div></div></div></div><div class="gap"></div><div class="msg out tail"><span class="t">BK-40800</span><span class="tm">12:11 PM <svg width="17" height="10" viewBox="0 0 17 10" fill="none" stroke="#4fae4e" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.4l3 3L10.4 1.6"/><path d="M7.4 8.2l.6.6L14.4 1.6"/></svg></span></div><div class="gap"></div><div class="mg"><div class="msg in" style="--tw:56px"><span class="t">⏱ I couldn't check <b>BK-40800</b> just now — our booking system isn't responding.<br><br>Please try again in a minute. Your booking itself is not affected.</span><span class="tm">12:11 PM</span></div><div class="kb"><div class="kbr"><div class="kbb">↩️ Try again</div><div class="kbb url">💬 Contact support</div></div></div></div></div>
+    <div class="nav"><div class="back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="#2481cc" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chats</span></div>
+      <div class="ttl"><b>Booking Status</b><span class="">bot</span></div>
+      <div class="ava"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 15l2.5 2.4 4.6-4.9"/></svg></div></div>
+    <div class="sbar"><span>12:11</span><span class="ic"><svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.2" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.4" y="3" width="3.2" height="9" rx="1"/><rect x="15.6" y="0" width="3.2" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.3c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 8.5.5 11 11 0 0 0 .8 3.6L2 4.9a9.3 9.3 0 0 1 6.5-2.6z"/><path d="M8.5 5.8c1.5 0 2.9.6 3.9 1.6l1.2-1.3a7.3 7.3 0 0 0-10.2 0l1.2 1.3c1-1 2.4-1.6 3.9-1.6z"/><path d="M8.5 9.2c.6 0 1.1.2 1.5.6L8.5 11.5 7 9.8c.4-.4.9-.6 1.5-.6z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2.2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".45"/></svg></span></div>
+    <div class="island"></div>
+    <div class="inp"><div class="menu"><svg width="15" height="12" viewBox="0 0 15 12" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5h12M1.5 6h12M1.5 10.5h12"/></svg>Menu</div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"><path d="M20 11.5l-7.6 7.6a5 5 0 0 1-7.1-7.1l8.3-8.3a3.4 3.4 0 0 1 4.8 4.8l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg><div class="fld">Message</div><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2" width="8" height="13" rx="4"/><path d="M3.5 11.5a7.5 7.5 0 0 0 15 0M11 19v3"/></svg><div class="home"></div></div>
+  </div></div></div><span class="chip am">API hangs → answered in 2.52 s</span></div></div>
+
+<div class="card" style="left:50px;width:470px">
+  <h4>How it fits together</h4>
+  <div class="node"><b>Customer in Telegram</b><span>English or French, from the app language</span></div>
+  <div class="arrow">Bot API · long polling, no open ports</div>
+  <div class="node bot"><b>Bot container</b><span>aiogram 3 · Python 3.12 · non-root user</span>
+    <ul><li>Reference found in free text, typo-tolerant intents</li><li>30 s cache · one API call per reference</li>
+    <li>Per-user rate limit · masked logs</li><li>Global error handler: never goes silent</li>
+    <li class="ai">Optional Claude AI fallback for unclear messages · off by default</li></ul></div>
+  <div class="arrow">HTTPS · key from .env · 2.5 s budget · 1 retry</div>
+  <div class="node api"><b>Your booking system API</b><span>fields mapped in booking_api.yaml, no code changes</span></div>
+  <div class="files">What you edit, without touching code:<div><code>.env</code><code>messages.yaml</code><code>intents.yaml</code><code>booking_api.yaml</code></div></div>
+</div>
+<div class="card" style="left:548px;width:520px">
+  <h4>One command</h4>
+  <div class="cmdline"><span>$</span> docker compose up -d</div>
+  <div class="cmdnote">Proof run below: real bot container + Bot API emulator + mock API.</div>
+  <div class="term" style="height:384px"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>make e2e · real output</span></div><pre><span class="pr">~/booking-status-bot $</span> <span class="cm">make e2e</span>
+<span class="b1">bot-1 |</span> Booking Status Bot @booking_status_demo_bot <span class="ok">ready</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  Greeting + reference in a sentence    <span class="num">132 ms</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  Plain reference (pending)             <span class="num">113 ms</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  Invalid, retry, unknown reference     <span class="num">110 ms</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  Same reference twice                  <span class="num">100 ms</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  Two bookings, customer picks one      <span class="num">115 ms</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  Two bookings, then API hangs         <span class="num">2516 ms</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  Rescheduled + Refresh button          <span class="num">110 ms</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  Booking API down (HTTP 503)           <span class="num">191 ms</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  Asks for a real person                  <span class="num">3 ms</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  Sales question (out of scope)           <span class="num">2 ms</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  French-speaking customer                <span class="num">1 ms</span>
+<span class="e1">e2e-1 |</span> <span class="ok b">PASS</span>  8 customers, same ref, same moment  <span class="num">1 API call</span>
+<span class="e1">e2e-1 |</span> <span class="sum"><span class="num">12/12</span> scenarios passed · 19 replies</span>
+<span class="e1">e2e-1 |</span> <span class="sum">slowest reply <span class="num">2516 ms</span> (limit <span class="num">3000 ms</span>)</span>
+<span class="e1">e2e-1 |</span> <span class="sum">API lookups: 6 · median <span class="num">112 ms</span> · slowest <span class="num">132 ms</span></span></pre></div>
+</div>
+<div class="card" style="left:1096px;width:454px">
+  <h4>Acceptance criteria</h4>
+  <div class="crit"><div class="ck"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div><div><strong>Returns correct data within 3 seconds</strong><p>Median <b>112 ms</b> with a booking-API call. A hard 2.5 s budget answers even a hanging API in <b>2.52 s</b>.</p></div></div><div class="crit"><div class="ck"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div><div><strong>Invalid or duplicate references: no crash</strong><p>Malformed, unknown, repeated, two bookings per reference, API down and a forced exception are all answered.</p></div></div><div class="crit"><div class="ck"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div><div><strong>Secrets stored outside the codebase</strong><p>Token and API key live only in <code>.env</code>, git- and Docker-ignored. A test fails if a key is committed.</p></div></div><div class="crit"><div class="ck"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div><div><strong>Runs with one command</strong><p><code>docker compose up -d</code> starts the bot and the demo API: non-root, auto-restart, rotated logs.</p></div></div>
+  <div class="proofnote">Checked by 41 pytest tests and the 12-scenario Docker run; logs in <span class="mono">reports/</span>.</div>
+</div>
+<div class="rcv"><span class="eyebrow">On award you receive</span><ul><li>Python 3.12 source (aiogram 3)</li><li>Dockerfile + docker-compose</li><li>Mock booking API</li><li>41 tests + Docker E2E suite</li><li>Admin README</li><li>Hand-off call on Freelancer</li></ul></div>
+</body></html>

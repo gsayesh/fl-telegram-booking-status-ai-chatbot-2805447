@@ -1,0 +1,27 @@
+# One command:   docker compose up -d        logs:  docker compose logs -f bot
+name: booking-status-bot
+
+services:
+  bot:
+    build: .
+    command: ["python", "-m", "bot"]
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./config:/app/config:ro          # edit wording, intents and API mapping without rebuilding
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+  # Demo booking API - started only while COMPOSE_PROFILES=demo is in .env
+  mock-api:
+    build: .
+    command: ["uvicorn", "mock_api.main:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+    env_file: .env
+    profiles: ["demo"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

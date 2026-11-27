@@ -1,0 +1,62 @@
+{
+  "bookings": [
+    {
+      "reference": "BK-48213", "status": "CONFIRMED", "service": "Reservation for 4",
+      "start_time": "2026-12-04T19:00:00-05:00",
+      "location": {"name": "Harbourfront", "room": "Room 2, 2nd floor"},
+      "history": [
+        {"at": "2026-11-26T10:14:00-05:00", "description": "Time changed from 6:30 PM to 7:00 PM"},
+        {"at": "2026-11-20T09:02:00-05:00", "description": "Booking confirmed"}
+      ]
+    },
+    {
+      "reference": "BK-51870", "status": "PENDING", "service": "Reservation for 2",
+      "start_time": "2026-12-12T18:00:00-05:00",
+      "location": {"name": "Old Town", "room": "Garden Room"},
+      "history": [{"at": "2026-11-27T08:45:00-05:00", "description": "Request received, awaiting confirmation"}]
+    },
+    {
+      "reference": "BK-23094", "status": "CANCELLED", "service": "Reservation for 6",
+      "start_time": "2026-12-01T12:30:00-05:00",
+      "location": {"name": "Harbourfront", "room": "Main Hall"},
+      "history": [
+        {"at": "2026-11-25T16:20:00-05:00", "description": "Cancelled at your request, refund issued"},
+        {"at": "2026-11-12T13:40:00-05:00", "description": "Booking confirmed"}
+      ]
+    },
+    {
+      "reference": "BK-67402", "status": "RESCHEDULED", "service": "Reservation for 3",
+      "start_time": "2026-12-06T17:30:00-05:00",
+      "location": {"name": "Old Town", "room": "Terrace"},
+      "history": [
+        {"at": "2026-11-24T11:05:00-05:00", "description": "Moved from Sat, Dec 5 to Sun, Dec 6"},
+        {"at": "2026-11-18T19:12:00-05:00", "description": "Booking confirmed"}
+      ]
+    },
+    {
+      "reference": "BK-30177", "status": "CONFIRMED", "service": "Group booking, day 1",
+      "start_time": "2026-12-05T10:00:00-05:00",
+      "location": {"name": "Riverside", "room": "Studio A"},
+      "history": [{"at": "2026-11-19T15:30:00-05:00", "description": "Booking confirmed"}]
+    },
+    {
+      "reference": "BK-30177", "status": "CONFIRMED", "service": "Group booking, day 2",
+      "start_time": "2026-12-12T10:00:00-05:00",
+      "location": {"name": "Riverside", "room": "Studio A"},
+      "history": [
+        {"at": "2026-11-23T12:10:00-05:00", "description": "Room changed from Studio B to Studio A"},
+        {"at": "2026-11-19T15:30:00-05:00", "description": "Booking confirmed"}
+      ]
+    },
+    {
+      "reference": "BK-11802", "status": "COMPLETED", "service": "Reservation for 2",
+      "start_time": "2026-11-21T19:30:00-05:00",
+      "location": {"name": "Riverside", "room": "Studio B"},
+      "history": []
+    }
+  ],
+  "behaviours": {
+    "BK-40800": "slow",
+    "BK-50300": "error"
+  }
+}

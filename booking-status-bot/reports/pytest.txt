@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.8, pytest-9.2.0, pluggy-1.7.0 -- /Users/ayesh/PycharmProjects/automated-freelancer/workspace/contests/2805447-telegram-booking-status-ai-chatbot/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: build/booking-status-bot
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-1.5.0, aiogram-3.34.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 41 items
+
+tests/test_conversation.py::test_start_greets_customer_by_name_and_asks_for_reference PASSED [  2%]
+tests/test_conversation.py::test_valid_reference_returns_live_details_within_3_seconds PASSED [  4%]
+tests/test_conversation.py::test_reference_inside_a_sentence_is_understood PASSED [  7%]
+tests/test_conversation.py::test_invalid_reference_is_answered_gracefully_without_calling_the_api[12345] PASSED [  9%]
+tests/test_conversation.py::test_invalid_reference_is_answered_gracefully_without_calling_the_api[BK-12] PASSED [ 12%]
+tests/test_conversation.py::test_invalid_reference_is_answered_gracefully_without_calling_the_api[#9981] PASSED [ 14%]
+tests/test_conversation.py::test_unknown_reference_invites_retry_or_support PASSED [ 17%]
+tests/test_conversation.py::test_duplicate_reference_is_answered_from_cache_with_no_changes_note PASSED [ 19%]
+tests/test_conversation.py::test_simultaneous_duplicates_share_one_api_call PASSED [ 21%]
+tests/test_conversation.py::test_several_bookings_under_one_reference_offer_a_choice PASSED [ 24%]
+tests/test_conversation.py::test_api_timeout_gets_a_friendly_answer_within_3_seconds PASSED [ 26%]
+tests/test_conversation.py::test_api_outage_is_retried_once_then_reported PASSED [ 29%]
+tests/test_conversation.py::test_rejected_api_key_is_reported_not_crashed PASSED [ 31%]
+tests/test_conversation.py::test_unexpected_error_is_caught_and_bot_keeps_working PASSED [ 34%]
+tests/test_conversation.py::test_refresh_button_fetches_fresh_data PASSED [ 36%]
+tests/test_conversation.py::test_every_status_has_a_clear_badge[BK-51870-Pending confirmation-Request received, awaiting confirmation] PASSED [ 39%]
+tests/test_conversation.py::test_every_status_has_a_clear_badge[BK-23094-Cancelled-Cancelled at your request, refund issued] PASSED [ 41%]
+tests/test_conversation.py::test_every_status_has_a_clear_badge[BK-67402-Rescheduled-Moved from Sat, Dec 5 to Sun, Dec 6] PASSED [ 43%]
+tests/test_conversation.py::test_every_status_has_a_clear_badge[BK-11802-Completed-No changes since it was booked] PASSED [ 46%]
+tests/test_conversation.py::test_intents_from_yaml[hello-Hi Maya!] PASSED [ 48%]
+tests/test_conversation.py::test_intents_from_yaml[how does this work?-How it works] PASSED [ 51%]
+tests/test_conversation.py::test_intents_from_yaml[can I talk to a real person?-support team] PASSED [ 53%]
+tests/test_conversation.py::test_intents_from_yaml[suport please-support team] PASSED [ 56%]
+tests/test_conversation.py::test_intents_from_yaml[thanks!-You're welcome] PASSED [ 58%]
+tests/test_conversation.py::test_intents_from_yaml[can you recommend a new booking?-only check the status] PASSED [ 60%]
+tests/test_conversation.py::test_intents_from_yaml[asdf qwerty-I'm here to check booking status] PASSED [ 63%]
+tests/test_conversation.py::test_french_speaking_customer_gets_french_replies PASSED [ 65%]
+tests/test_conversation.py::test_non_text_message_gets_guidance PASSED   [ 68%]
+tests/test_conversation.py::test_html_in_customer_name_is_escaped PASSED [ 70%]
+tests/test_conversation.py::test_flooding_user_is_rate_limited PASSED    [ 73%]
+tests/test_conversation.py::test_p95_latency_with_realistic_api_delay_is_under_3_seconds PASSED [ 75%]
+tests/test_units.py::test_reference_parser_normalizes_and_extracts PASSED [ 78%]
+tests/test_units.py::test_field_mapping_reads_nested_fields_date_time_and_status_map PASSED [ 80%]
+tests/test_units.py::test_api_key_is_sent_in_the_configured_header PASSED [ 82%]
+tests/test_units.py::test_a_hanging_api_never_blocks_longer_than_the_budget PASSED [ 85%]
+tests/test_units.py::test_connection_errors_are_retried_once PASSED      [ 87%]
+tests/test_units.py::test_keyword_intents_tolerate_typos_case_and_accents PASSED [ 90%]
+tests/test_units.py::test_ai_fallback_only_runs_when_rules_do_not_understand PASSED [ 92%]
+tests/test_units.py::test_ai_fallback_is_off_by_default PASSED           [ 95%]
+tests/test_units.py::test_no_secrets_are_committed PASSED                [ 97%]
+tests/test_units.py::test_env_example_documents_every_setting PASSED     [100%]
+
+============================== 41 passed in 6.73s ==============================

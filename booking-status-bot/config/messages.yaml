@@ -1,0 +1,124 @@
+# Everything the bot says. Edit the text, then: docker compose restart bot
+# Telegram HTML is allowed: <b>bold</b>, <i>italic</i>, <code>code</code>.
+# {example} = REFERENCE_EXAMPLE from .env · {first_name} = the customer's Telegram first name.
+# The language follows the customer's Telegram app; anything else falls back to DEFAULT_LANGUAGE.
+
+en:
+  start: |-
+    👋 Hi {first_name}! Let's check your booking.
+
+    Send me your <b>booking reference</b> — it's in your confirmation email and looks like <code>{example}</code>.
+  help: |-
+    <b>How it works</b>
+    1. Find the booking reference in your confirmation email (for example <code>{example}</code>).
+    2. Send it here as a message.
+    3. I'll reply with the live status, date, time, location and any recent changes.
+
+    Type <b>support</b> at any time to reach our team.
+  ask_reference: Sure — send me the booking reference you'd like to check.
+  invalid: |-
+    Hmm, <b>{text}</b> doesn't look like a booking reference.
+
+    References look like <code>{example}</code> and are in your confirmation email. Please try again, or contact our support team if you can't find it.
+  not_found: |-
+    🔍 I couldn't find a booking with the reference <b>{reference}</b>.
+
+    Please check it against your confirmation email and send it again. If it still doesn't work, our support team will help.
+  unavailable: |-
+    ⏱ I couldn't check <b>{reference}</b> just now — our booking system isn't responding.
+
+    Please try again in a minute. Your booking itself is not affected.
+  multiple: I found <b>{count} bookings</b> under <b>{reference}</b>. Which one would you like to see?
+  updated_note: Updated {time}
+  repeat_note: 🔁 Same as your last check — no changes since {time}
+  toast_updated: Updated ✓
+  toast_cached: No changes since {time}
+  support: |-
+    💬 Our support team is happy to help with changes, cancellations or anything else about your booking.
+  thanks: You're welcome! Send another reference any time. 🙂
+  out_of_scope: |-
+    I can only check the status of existing bookings. Send me a booking reference and I'll look it up — or contact our team for anything else.
+  fallback: |-
+    I'm here to check booking status. Please send your booking reference (for example <code>{example}</code>), or type <b>support</b> to reach our team.
+  not_text: Please send your booking reference as a text message — for example <code>{example}</code>.
+  rate_limited: You're sending messages very quickly — please wait a few seconds and try again.
+  error: Sorry, something went wrong on our side. Please try again in a moment.
+  status:
+    confirmed: ✅ <b>Confirmed</b>
+    pending: ⏳ <b>Pending confirmation</b>
+    cancelled: ❌ <b>Cancelled</b>
+    rescheduled: 🔁 <b>Rescheduled</b>
+    completed: ☑️ <b>Completed</b>
+    unknown: ℹ️ <b>{raw}</b>
+  labels:
+    changes: Recent changes
+    no_changes: No changes since it was booked
+  buttons:
+    refresh: 🔄 Refresh
+    another: 🔎 Check another
+    support: 💬 Contact support
+    try_again: ↩️ Try again
+  commands:
+    start: Check a booking
+    help: How it works
+    support: Contact support
+
+fr:
+  start: |-
+    👋 Bonjour {first_name} ! Vérifions votre réservation.
+
+    Envoyez-moi votre <b>numéro de réservation</b> — il figure dans votre courriel de confirmation et ressemble à <code>{example}</code>.
+  help: |-
+    <b>Comment ça marche</b>
+    1. Trouvez le numéro de réservation dans votre courriel de confirmation (p. ex. <code>{example}</code>).
+    2. Envoyez-le ici.
+    3. Je vous réponds avec le statut en direct, la date, l'heure, le lieu et les derniers changements.
+
+    Écrivez <b>soutien</b> en tout temps pour joindre notre équipe.
+  ask_reference: Bien sûr — envoyez-moi le numéro de réservation à vérifier.
+  invalid: |-
+    Hmm, <b>{text}</b> ne ressemble pas à un numéro de réservation.
+
+    Les numéros ressemblent à <code>{example}</code> et figurent dans votre courriel de confirmation. Réessayez, ou contactez notre équipe si vous ne le trouvez pas.
+  not_found: |-
+    🔍 Je ne trouve aucune réservation avec le numéro <b>{reference}</b>.
+
+    Vérifiez-le dans votre courriel de confirmation et renvoyez-le. Si cela ne fonctionne toujours pas, notre équipe vous aidera.
+  unavailable: |-
+    ⏱ Je n'ai pas pu vérifier <b>{reference}</b> pour le moment — notre système de réservation ne répond pas.
+
+    Réessayez dans une minute. Votre réservation n'est pas touchée.
+  multiple: J'ai trouvé <b>{count} réservations</b> sous <b>{reference}</b>. Laquelle voulez-vous voir ?
+  updated_note: Mis à jour à {time}
+  repeat_note: 🔁 Identique à votre dernière vérification — aucun changement depuis {time}
+  toast_updated: Mis à jour ✓
+  toast_cached: Aucun changement depuis {time}
+  support: |-
+    💬 Notre équipe se fera un plaisir de vous aider pour une modification, une annulation ou toute autre question sur votre réservation.
+  thanks: Avec plaisir ! Envoyez un autre numéro quand vous voulez. 🙂
+  out_of_scope: |-
+    Je peux seulement vérifier l'état des réservations existantes. Envoyez-moi un numéro de réservation — ou contactez notre équipe pour toute autre demande.
+  fallback: |-
+    Je vérifie l'état des réservations. Envoyez votre numéro de réservation (p. ex. <code>{example}</code>), ou écrivez <b>soutien</b> pour joindre notre équipe.
+  not_text: Envoyez votre numéro de réservation sous forme de texte — par exemple <code>{example}</code>.
+  rate_limited: Vous envoyez des messages très rapidement — patientez quelques secondes, puis réessayez.
+  error: Désolé, un problème est survenu de notre côté. Réessayez dans un instant.
+  status:
+    confirmed: ✅ <b>Confirmée</b>
+    pending: ⏳ <b>En attente de confirmation</b>
+    cancelled: ❌ <b>Annulée</b>
+    rescheduled: 🔁 <b>Reportée</b>
+    completed: ☑️ <b>Terminée</b>
+    unknown: ℹ️ <b>{raw}</b>
+  labels:
+    changes: Derniers changements
+    no_changes: Aucun changement depuis la réservation
+  buttons:
+    refresh: 🔄 Actualiser
+    another: 🔎 Vérifier une autre
+    support: 💬 Contacter le soutien
+    try_again: ↩️ Réessayer
+  commands:
+    start: Vérifier une réservation
+    help: Comment ça marche
+    support: Contacter le soutien

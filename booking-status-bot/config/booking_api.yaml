@@ -1,0 +1,39 @@
+# How the bot reads your booking system's API. Connecting the real API = editing this file + .env, no code.
+# Check the result without Telegram:  docker compose run --rm bot python -m bot selftest <a real reference>
+
+lookup:
+  method: GET
+  path: /v1/bookings/{reference}      # {reference} is URL-encoded and inserted here
+  # Query-string style APIs instead:  path: /api/reservations   +   params: {ref: "{reference}"}
+  results: data                        # where the record (or list of records) sits in the JSON; "" = top level
+  not_found_status: [404]              # HTTP codes that mean "no such booking"
+
+# bot field -> field in your API's JSON (dotted paths reach nested values)
+fields:
+  reference: reference
+  status: status
+  starts_at: start_time                # ISO 8601 date-time; or map `date` + `time` instead
+  # date: booking_date
+  # time: booking_time
+  title: service
+  location: location.name
+  location_detail: location.room
+  changes: history                     # list of changes; the newest 3 are shown
+
+change_fields:
+  at: at
+  text: description
+
+# your API's status values -> the bot's badges: confirmed | pending | cancelled | rescheduled | completed
+status_map:
+  CONFIRMED: confirmed
+  BOOKED: confirmed
+  PENDING: pending
+  ON_HOLD: pending
+  CANCELLED: cancelled
+  CANCELED: cancelled
+  RESCHEDULED: rescheduled
+  COMPLETED: completed
+  CHECKED_OUT: completed
+
+max_changes: 3
